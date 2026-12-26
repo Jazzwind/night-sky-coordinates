@@ -106,7 +106,13 @@
   .stage{display:grid;grid-template-columns:61% 39%;align-items:stretch}
   .visual,.aside{min-width:0}
   .visual{display:flex;flex-direction:column;justify-content:center;background:#040811;border:1px solid var(--line);border-top:0}
-  .sky{position:relative;aspect-ratio:4/3;width:100%;isolation:isolate;background:#030506}
+  .sky{position:relative;aspect-ratio:4/3;width:100%;isolation:isolate;background:#030506;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+  .navHint{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--muted);font-size:12px;line-height:1.5;padding:7px 12px;background:var(--ink)}
+  .navHint i{font-style:normal;color:#d8e4f8;white-space:nowrap}
+  @media(hover:hover){
+    .sky[data-side]:after{position:absolute;top:50%;transform:translateY(-50%);content:'‹';left:5px;pointer-events:none;color:white;font:32px/42px Arial,sans-serif;text-align:center;width:32px;background:#1a2843b8;border-radius:5px}
+    .sky[data-side=right]:after{content:'›';left:auto;right:5px}
+  }
   .sky>img,.plot,.shape{position:absolute;width:100%;height:100%;inset:0;display:block}
   .sky>img{object-fit:contain;user-select:none}
   .shape{overflow:visible;pointer-events:none}
@@ -207,7 +213,8 @@
     .steps i{display:none}
     .read em{font-size:12px}
   }
-  .plot[data-field="4"] .target[data-i="2"]:not(.masked) b{top:150%;left:20%;transform:translate(-68%,-40%)}
+  .plot[data-field="4"] .target[data-i="2"]:not(.masked) b{top:calc(100% + 17px);left:50%;transform:translate(-52%,-40%)}
+  .plot[data-field="4"] .target[data-i="0"]:not(.masked) b{left:calc(100% + 5px)}
   .plot[data-field="4"] .target[data-i="1"]:not(.masked) b{top:-24%;left:73%}
   .plot[data-field="3"] .target[data-i="0"]:not(.masked) b{top:100%}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -235,8 +242,9 @@
         </div>
         <div class="stage">
           <div class="visual">
+            <div class="navHint"><i>← 点左半图</i><span>手动翻页即暂停</span><i>点右半图 →</i></div>
             <div class="sky">
-              <img alt="" decoding="async">
+              <img alt="" decoding="async" draggable="false">
               <div class="plot"></div>
             </div>
             <div class="legend">
@@ -382,6 +390,35 @@
         id=next;go(0);
       }
     }
+    const sky = $('.sky');
+    const direction = e => e.clientX < sky.getBoundingClientRect().left + sky.clientWidth/2 ? -1 : 1;
+    // A touchscreen may retarget a tap on empty sky to a nearby star label.
+    // Keep the original hit for navigation, while leaving taps on stars to their buttons.
+    let emptySide = 0;
+    sky.addEventListener('pointerdown',e=>{
+      emptySide=0;
+      if(e.pointerType!=='touch' || !root.elementFromPoint)return;
+      const hit=root.elementFromPoint(e.clientX,e.clientY);
+      if(hit && sky.contains(hit) && !hit.closest('button'))emptySide=direction(e);
+    },{passive:true});
+    sky.addEventListener('pointercancel',()=>{emptySide=0;});
+    root.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.play') && (playing || fresh))stop();
+    },{passive:true});
+    sky.addEventListener('click',e=>{
+      const fromSky=e.detail>0 && emptySide;
+      emptySide=0;
+      if(e.target.closest('button') && !fromSky)return;
+      e.stopPropagation();
+      const next=step+(fromSky || direction(e));
+      if(next<0 || next>3)stop();
+      else go(next);
+    });
+    sky.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse' || e.target.closest('button'))delete sky.dataset.side;
+      else sky.dataset.side=direction(e)<0?'left':'right';
+    });
+    sky.addEventListener('pointerleave',()=>delete sky.dataset.side);
     root.addEventListener('click',e=>{
       const b=e.target.closest('button'); if(!b || b.disabled) return;
       if(b.matches('.play'))return playing?stop():go(step===3?0:step,true);

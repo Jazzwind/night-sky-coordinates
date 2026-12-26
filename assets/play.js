@@ -34,7 +34,7 @@ function readLens(){
 const poses=D.frames;
 const pairNames=f=>f.pair.map(h=>f.stars.find(s=>s[0]===h)?.[1]||"HIP "+h);
 const fitText=[
- ["从四个亮点开始","先记 A、B、C、D 的位置。它们中任意两个都能拿来试。镜头焦距还未知，同样的像素间距可以对应不同的天空角度。","48","个读点，月亮另记","把照片固定，移动的是星表。金点是照片中的光点。用箭头逐步看，或拖动进度条切换候选。"],
+ ["从四个亮点开始","先记 A、B、C、D 的位置。它们中任意两个都能拿来试。镜头焦距还未知，同样的像素间距可以对应不同的天空角度。","48","个读点，月亮另记","金点是照片上的读数，紫色标出起初选的四个点。照片保持不动，看星表换个方向会怎样。"],
  ...poses.slice(0,4).map((f,i)=>["先试 A 和 B　·　"+(i+1),["假设 A 是参宿六、B 是参宿一。调到这两颗能对齐，再把这一片天区其他星的位置都投到照片上。","换一对角距接近的星，重试镜头尺度。蓝圈是星表说应该有星的地方，许多亮点身边却没有蓝圈。","把同一对读点放到又一片天空。星点多的时候，偶尔碰巧遇上几个近邻很容易。","把 A 当恒星，试到这组仍然只能配上 8 个点。把 A 留出来，改用 B 和 C 再找。"][i],f.count,"/ 48 个点找到近邻",pairNames(f).join(" ＋ ")+"　·　试用焦距 "+Math.round(f.f)+" px。这里只回放几种有代表性的误配。"]),
  ["改用 B 和 C","B 和 C 的间距约 588 像素。试到北河三与北河二时，除了这两个锚点，另有 19 个点也找到了近邻。双子座是个值得继续检查的答案。","21","/ 48 个点找到近邻","把旋转和镜头指向调整到这两颗星对齐，再让画面里其余的星参与下一次修正。"],
  ["把整片星图调准","让所有配上的星一起修正方向、焦距和镜头畸变。北河三在照片里的位置与预测相差 1.5 像素，北河二只差 0.3 像素。","36","颗恒星初步配对","天樽二也从距读点约 15 像素，移到了约 1 像素以内。多颗邻星一起吻合，才给这片星空定了名。"],
@@ -43,31 +43,64 @@ const fitText=[
 const obsLabel=(c,x,y,t,dx,dy,col=white)=>{
  line(c,x+Math.sign(dx)*9,y+Math.sign(dy)*8,x+dx*.84,y+dy*.85,col,1.5);label(c,t,x+dx,y+dy,26,col,dx<0?"right":"left")
 };
+// The open brackets mark a chosen reading. Only catalog matches get green circles.
+const compact=matchMedia('(max-width:510px)');
+function callout(c,x,y,text,dx,dy,mark=false){
+ const violet='#dcb2ff',ink='#1a132e';
+ const edge=x+dx,baseline=y+dy,side=Math.sign(dx),joint=edge-16*side;
+ const theta=Math.atan2(dy,joint-x),ux=Math.cos(theta),uy=Math.sin(theta);
+ c.save();
+ if(mark){
+  for(let n=0;n<4;n++){
+   const a=n*Math.PI/2;
+   c.beginPath();c.arc(x,y,17,a-.53,a+.53);c.strokeStyle=violet;c.lineWidth=2.8;c.stroke()
+  }
+ }
+ line(c,x+ux*21,y+uy*21,joint,baseline,violet,2.3);
+ line(c,joint,baseline,edge-3*side,baseline,violet,2.3);
+ const size=compact.matches?36:(text.length>3?27:30),half=compact.matches?27:22;
+ c.font='600 '+size+'px "Microsoft YaHei",sans-serif';
+ const w=c.measureText(text).width+22,left=side===1?edge:edge-w;
+ c.fillStyle=ink;c.strokeStyle='#c696ec';c.lineWidth=1.6;
+ c.beginPath();c.roundRect(left,baseline-half,w,2*half,8);c.fill();c.stroke();
+ c.fillStyle='#f6ecff';c.textAlign='center';c.textBaseline='middle';
+ c.fillText(text,left+w/2,baseline+1);c.restore()
+}
 function fitDraw(i,p){
  const c=fit;bg(c);drawPhoto(c);c.fillStyle='#090e2075';c.fillRect(0,0,W,H);
  const q=ease(p*2.6),f=poses[i-1],last=poses[i-2];const A=D.marks[0];
  D.marks.forEach(([x,y],n)=>dot(c,x*K,y*K,n<4?5:3.15,n<4?gold:"#f0c785cf"));
- if(!f){D.marks.slice(0,4).forEach(([x,y],j)=>{ring(c,x*K,y*K,15,gold);obsLabel(c,x*K,y*K,String.fromCharCode(65+j),j===0?-55:44,j===3?-40:38,gold)});
+ if(!f){D.marks.slice(0,4).forEach(([x,y],j)=>{
+  const [dx,dy]=[[-68,49],[70,-53],[74,43],[-77,47]][j];
+  callout(c,x*K,y*K,"ABCD"[j],dx,dy,true)
+ });
  ring(c,D.moon[0]*K,D.moon[1]*K,39,'#f9eed48f');label(c,'月面',290,147,23,white,"right");line(c,298,150,332,161,white);return}
  const arr=f.stars.filter(s=>s[2]!=null||s[6]<(i<5?4.55:5.9));
  const anchors=f.pair.map(h=>arr.find(s=>s[0]===h)).filter(Boolean);
- if(anchors.length===2)line(c,anchors[0][2]*K,anchors[0][3]*K,anchors[1][2]*K,anchors[1][3]*K,gold,2,true);
+ if(anchors.length===2){
+  const x=anchors[0][2]*K,y=anchors[0][3]*K,a=anchors[1][2]*K,b=anchors[1][3]*K;
+  const gap=19/Math.hypot(a-x,b-y);
+  line(c,mix(x,a,gap),mix(y,b,gap),mix(a,x,gap),mix(b,y,gap),gold,2,true)
+ }
  for(let s of arr){
  let [id,name,ox,oy,px,py,mag]=s,x=px*K,y=py*K,prior=i>=6?last?.stars.find(a=>a[0]===id):null;
  const matched=ox!=null;
  if(prior){x=mix(prior[4]*K,x,q);y=mix(prior[5]*K,y,q)}
- else if(p<.42){c.save();c.globalAlpha=.22+q*.78;x+=Math.sin(i)*42*(1-q);y-=(1-q)*23}
+ else if(p<.42){
+  c.save();c.globalAlpha=.22+q*.78;
+  if(!f.pair.includes(id)){x+=Math.sin(i)*42*(1-q);y-=(1-q)*23}
+ }
  if(matched){let d=Math.hypot(ox*K-x,oy*K-y);if(d>2.5)line(c,ox*K,oy*K,x,y,blue,1.5);ring(c,x,y,mag<2?13:8,q>.89?green:blue,2.2)}
  else ring(c,x,y,5,blue+"93",1.4);
  if(!prior&&p<.42)c.restore()
  }
  if(i<=4){
-  for(let j=0;j<2;j++){const [x,y]=D.marks[j];obsLabel(c,x*K,y*K,"AB"[j]+" ?",j?58:-58,j?-48:48,gold)}
+  for(let j=0;j<2;j++){const [x,y]=D.marks[j];callout(c,x*K,y*K,"AB"[j]+" ?",j?70:-68,j?-53:49)}
  }else{
-  obsLabel(c,1986*K,985*K,"B  北河三",61,-48,green);
-  obsLabel(c,2456*K,1339*K,"C  北河二",54,44,green);
-  if(i>=6)obsLabel(c,1130*K,1652*K,"天樽二",-60,-39,green);
-  obsLabel(c,A[0]*K,A[1]*K,"A  ?",60,57,gold);ring(c,A[0]*K,A[1]*K,16,gold)
+  callout(c,1986*K,985*K,"B  北河三",70,-53);
+  callout(c,2456*K,1339*K,"C  北河二",74,43);
+  if(i>=6)callout(c,1130*K,1652*K,"天樽二",-64,-45);
+  callout(c,A[0]*K,A[1]*K,"A  ?",65,54,true)
  }
  label(c,i<=4?"候选星区 "+String(i).padStart(2,"0"):i===5?"星区定位":i===6?"镜头初解":"精配结果",26,35,23,white);label(c,f.count+" / 48",W-26,35,27,i<5?blue:green,"right",true);
 }
@@ -152,7 +185,7 @@ function deck(prefix,notes,draw,durations){
   if(playing&&visible)raf=requestAnimationFrame(frame)
  }
  function seek(j){
-  started=true;playing=false;i=j;p=1;done=i===n-1;run();render()
+  started=true;playing=false;i=Math.max(0,Math.min(n-1,j));p=1;done=i===n-1;run();render()
  }
  function toggle(){
   if(!playing){
@@ -162,6 +195,23 @@ function deck(prefix,notes,draw,durations){
   playing=!playing;started=true;render();run()
  }
  prev.onclick=()=>seek(i-1);next.onclick=()=>seek(i+1);range.oninput=()=>seek(+range.value);go.onclick=toggle;
+ // Freeze the current page as soon as the user starts working with a control.
+ // The click (not pointerdown) changes pages so native touch scrolling stays intact.
+ function freeze(){if(playing||!started)seek(i)}
+ bar.closest('.replay').addEventListener('pointerdown',e=>{
+  if(!go.contains(e.target))freeze()
+ },{passive:true});
+ range.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))freeze()
+ });
+ const surface=canvas.parentElement;
+ const side=e=>e.clientX<surface.getBoundingClientRect().left+surface.clientWidth/2?-1:1;
+ surface.addEventListener('click',e=>seek(i+side(e)));
+ surface.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse')surface.dataset.side=side(e)<0?'left':'right'
+ });
+ surface.addEventListener('pointerleave',()=>delete surface.dataset.side);
+ reduced.addEventListener('change',()=>{if(reduced.matches)freeze()});
  new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting&&entry.intersectionRatio>=.38;
   if(visible&&!started&&!reduced.matches)toggle();else run()
@@ -208,5 +258,6 @@ new IntersectionObserver(([e])=>{
 },{threshold:[0,.72]}).observe(document.querySelector('.lensRow'));
 
 function redraw(){drawLenses(lensQ);a();b();readLens();projections(localCtx,D.site,null,1)}
+compact.addEventListener('change',a);
 photo.onload=redraw;photo.onerror=redraw;photo.src="assets/sky/07.jpg";redraw();
 })();

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060c19"><title>星空下的坐标 · AI 地理猜谜 02</title>
 <meta name="description" content="九幅手机星空照。找出拍摄的时间和地点，在三维天球里重建当晚的视野。">
-<link rel="stylesheet" href="assets/main.css?v=40d3564602">
+<link rel="stylesheet" href="assets/main.css?v=c879cb08eb">
 </head><body>
 <header><div class="wrap nav"><a href="#top" class="brand"><svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="15"/><ellipse rx="20" ry="6" transform="rotate(-36)"/><path d="M0-14L2-2 10 0 2 2 0 14 -2 2-10 0-2-2Z" fill="currentColor"/></svg> AI 地理猜谜 <b>02</b></a><nav><a href="#proof">辨星</a><a href="#plates">南北星空</a><a href="#time">定位</a><a href="#field">观星记</a><a href="#archive">档案</a></nav><a class="orbit" href="#sky">三维天球　↘</a></div></header>
 <main id="top">
@@ -30,7 +30,9 @@
 <p class="lead">九幅里，只有 07 多了一个能看清轮廓的圆面，半边浸在光晕里。那是月亮。它每晚都在恒星间换位置，给了我们一把读日期的尺。</p>
 <p>把月亮单独记下，再从照片上抄下 48 个光点的位置。星表是一张带名字和坐标的全天地图。试着在图上挑两颗间距相近的星，把地图旋转、缩放，直到这两颗落在照片的光点上。然后看其他星能对上多少。</p>
 <div class="replay" id="matchStage">
-<div class="sceneLeft"><div class="stageFrame"><canvas id="fitCanvas" aria-label="第七张原照上叠放实测点和不同星表候选的投影"></canvas></div>
+<div class="sceneLeft">
+<div class="navHint"><i>← 点左半图</i><span>手动翻页即暂停</span><i>点右半图 →</i></div>
+<div class="stageFrame"><canvas id="fitCanvas" aria-label="第七张原照上叠放实测点和不同星表候选的投影"></canvas></div>
 <div class="keyline"><span class="dot">照片读点</span><span class="ring">星表预测</span><span class="yes">配对成功</span></div>
 <div class="deck" id="fitDeck"></div></div>
 <div class="frameStory"><small id="fitOrder"></small><h3 id="fitTitle"></h3><p id="fitBody"></p><div class="readout" id="fitMeter"></div><p class="micro" id="fitNote"></p></div>
@@ -56,6 +58,7 @@
 <p class="lead">给一百多年的夜空按下快进。月亮一次次经过双子座，哪一次恰好有一颗行星也到了空位上？</p>
 <p>曝光能改变光斑的大小。要分清是哪颗行星，可以反过来问，假如给每颗行星挑一个最有利的日期，它能有多接近 A？下面从 1900 年查到 2026 年。金圈固定在照片读点上，蓝色十字随候选时刻移动。</p></div>
 <div class="replay" id="dateStage"><div class="sceneLeft">
+<div class="navHint"><i>← 点左半图</i><span>手动翻页即暂停</span><i>点右半图 →</i></div>
 <div class="stageFrame"><canvas id="dateCanvas" aria-label="月球窗口年代扫描和五颗行星的实际投影"></canvas></div>
 <div class="keyline"><span class="dot">照片读点</span><span class="ring">星历预测</span><span class="yes">月球容差</span></div><div class="deck" id="dateDeck"></div></div>
 <div class="frameStory"><small id="dateOrder"></small><h3 id="dateTitle"></h3><p id="dateBody"></p><div class="readout" id="dateMeter"></div><p class="micro" id="dateNote"></p></div></div>
@@ -128,6 +131,6 @@
 <script src="assets/map.js?v=2904ce8e19"></script>
 <script src="assets/solve-data.js?v=cf98b9fcc5"></script>
 <script src="assets/main.js?v=300c21cb8d"></script>
-<script src="assets/play.js?v=87c2049134"></script>
-<script src="assets/pair.js?v=a4db63829d"></script>
+<script src="assets/play.js?v=e995cdf683"></script>
+<script src="assets/pair.js?v=3f35131050"></script>
 </body></html>
