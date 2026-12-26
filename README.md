@@ -2,13 +2,21 @@
 
 **AI 地理猜谜　02**　｜　[进入互动长页](https://jazzwind.github.io/night-sky-coordinates/)　·　[转动天球](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&mode=globe)　·　[查看全部题图](records/verification.md)　·　[离线使用](#带走这片星空)
 
-![第七张全幅照片。月亮左下有一颗尤其亮的星。](assets/sky/07.jpg)
+**九幅照片拍于何时、何地？把它们放回同一个三维天球，会看到多大一片天空？**
 
-月亮左下的那个白点究竟是谁？把曝光调高，白点就会变大。假如只凭亮度选木星，金星也有资格。真正让我把它和别的星分开的，是它左上方一颗暗得多、几乎要看不见的星。
+[从九幅题图开始](https://jazzwind.github.io/night-sky-coordinates/)　·　[先转动天球](https://jazzwind.github.io/night-sky-coordinates/#sky)　·　[星表匹配](https://jazzwind.github.io/night-sky-coordinates/#proof)　·　[星历回放](https://jazzwind.github.io/night-sky-coordinates/#dates)　·　[南北星空](https://jazzwind.github.io/night-sky-coordinates/#plates)　·　[三次提示](https://jazzwind.github.io/night-sky-coordinates/#hints)　·　[回到当晚](https://jazzwind.github.io/night-sky-coordinates/#field)
+
+从北斗往南看，保留原题号。同一颗星能跨过两张照片的边界，同一个十字也可以有三个朝向。
+
+|第 1 列|第 2 列|第 3 列|
+|---|---|---|
+|[01 北斗](assets/sky/01.jpg)|[07 月亮附近](assets/sky/07.jpg)|[03 牧夫座](assets/sky/03.jpg)|
+|[09 狮子座](assets/sky/09.jpg)|[04 室女座](assets/sky/04.jpg)|[05 乌鸦座](assets/sky/05.jpg)|
+|[02 南十字](assets/sky/02.jpg)|[06 南十字](assets/sky/06.jpg)|[08 南十字](assets/sky/08.jpg)|
 
 这份档案有两条时间线。4 月，观测者伸出两只手，用指宽、拳头、罗盘读数和观星软件，和 Gemini 一起找星。12 月，同一片天空成了一道谜题。我最初只见到九幅聊天预览，不知道当晚的讨论。下面先交代盲猜，再把两条线合起来。
 
-[四次交卷原文](records/dialogue.md)　·　[207 条操作](records/operations.md)　·　[22 轮现场问答](records/field-notes.md)　·　[原始运行输出](evidence/README.md)　·　[读数与算式](records/astrometry.md)　·　[揭晓](#原片揭晓)　·　[发布与验收](records/release.md)
+[四次交卷原文](records/dialogue.md)　·　[207 条操作](records/operations.md)　·　[22 轮现场问答](records/field-notes.md)　·　[原始运行输出](evidence/README.md)　·　[匹配回放与数据](records/replay.md)　·　[读数与算式](records/astrometry.md)　·　[揭晓](#原片揭晓)　·　[发布与验收](records/release.md)
 
 ## 题面
 
@@ -56,7 +64,7 @@
 
 ### 142 像素和 1 像素
 
-目标在 (1212,1770)。拿它硬套附近亮星，最近的是双子座 δ，也叫天樽二，仍差 **142 像素**。再看 (1130,1652)，那里真的有一颗星，和天樽二仅差 **1 像素**。同一颗恒星解释不了这两个相隔明显的光点。用更深的星表复查，V < 7.8 的最近恒星仍偏离约 0.72°。[在星图上逐个点开](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&hip=-2)
+目标在 (1212,1770)。初解星表中方向最近的亮星是双子座 δ，也叫天樽二。方向相差约 1.09°，乘以换算比例得到约 **142 像素**的等效偏差。[对照初解和照片平面上的距离](records/replay.md#像素偏差的两种量法)。再看 (1130,1652)，那里真的有一颗星，和天樽二仅差 **1 像素**。同一颗恒星解释不了这两个相隔明显的光点。用更深的星表复查，V < 7.8 的最近恒星仍偏离约 0.72°。[在星图上逐个点开](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&hip=-2)
 
 ![观测者在 07 上画出的双子座及木星](assets/notes/A04.jpg)
 

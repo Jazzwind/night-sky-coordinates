@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><title>那晚的星空 · 九幅观星手册</title>
+<script>
+const embedded = new URLSearchParams(location.search).get('embed')==='1';
+if (embedded) document.documentElement.classList.add('embedded');
+</script>
 <style>
 :root{color-scheme:dark;--bg:#070e18;--pane:#0d1826;--border:#223144;--muted:#9eaec3;--ink:#f0f5fa;--warm:#ffce86;--teal:#86d4de;--mono:Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}button,select,input{color:inherit;font:inherit}button,select{border:1px solid var(--border);background:#101d2a;cursor:pointer;padding:7px 13px;border-radius:7px;transition:background .18s}button:hover,select:hover,.row:hover{background:#1b3043;color:white}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
@@ -45,6 +49,43 @@ a.brand{color:inherit;text-decoration:none}a.brand:hover{color:var(--warm)}.bran
   aside:has(#pick:not([hidden])) .stars .line{display:none}
   aside:has(#pick:not([hidden])) #links{display:none}
   aside:has(#pick:not([hidden])) #items{min-height:68px}
+}
+html.embedded,.embedded body{overflow:hidden;height:100%;background:#040b18}
+.embedded #app{display:none}
+.embedded #space{position:fixed;inset:0;overflow:hidden;background:#040b18;color:#f2e9d3}
+.embedded #space::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#030814c7,transparent 16%,transparent 83%,#030814da)}
+.embedded #scene:focus-visible{outline-color:#efce8980}
+.embedded #tools{display:grid;right:14px;bottom:50%;transform:translateY(50%);gap:4px;opacity:1}
+.embedded #tools button,.embedded .orb{background:#0a172bdb;backdrop-filter:blur(10px);border:1px solid #779ecc45;color:#d3e1f6}
+.embedded #tools button{width:33px;height:33px;font-size:19px}
+.embedded #tools button:hover,.embedded .orb:hover{background:#17334e;color:#fff}
+.embedded #tip{font-size:12px;padding:5px 9px;max-width:min(265px,80%);background:#0b1628f2}
+#orbTop,#orbFoot{position:absolute;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#orbTop{top:14px}
+#orbTop button,#orbFoot button,#orbButtons{pointer-events:auto}
+#orbTop .orb{display:flex;align-items:center;gap:7px;padding:6px 11px;font-size:12px;border-radius:99px;white-space:nowrap}
+#orbName{display:flex;align-items:center;min-width:0;gap:10px;font-size:15px;font-weight:500;letter-spacing:1px;text-shadow:0 1px 4px #000,0 0 10px #031226}
+#orbName b{color:#f1ce8d;font:14px/1.4 Consolas,monospace;letter-spacing:1px;border-right:1px solid #e7c99361;padding-right:10px}
+#orbName span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#orbFoot{bottom:12px}
+#orbButtons{display:flex;gap:3px;background:#071328d6;border:1px solid #8bbaf039;border-radius:40px;padding:4px;backdrop-filter:blur(12px)}
+#orbButtons button{transition:none;width:32px;height:31px;color:#acbfdc;border:1px solid transparent;background:transparent;border-radius:22px;display:grid;place-items:center;font:13px Consolas,monospace;padding:0}
+#orbButtons button[aria-pressed=true]{background:#f1ce8d;color:#0b1a31;box-shadow:0 0 16px #f6bd6430;font-weight:700}
+#orbButtons button:hover:not([aria-pressed=true]){border-color:#bbd8f1;color:#fff}
+#orbHint{color:#a8bcd8;text-shadow:0 1px 6px #000,0 1px 6px #000;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#orbHint.chosen{color:#f1ce8d}
+@media(max-width:595px){
+ .embedded #tools{right:6px;display:grid}
+ .embedded #tools button{width:29px;height:29px;font-size:17px}
+ #orbTop,#orbFoot{left:9px;right:9px}
+ #orbTop{top:9px}
+ #orbName{font-size:13px;letter-spacing:.3px;gap:6px}
+ #orbName b{font-size:13px;padding-right:6px}
+ #orbTop .orb{font-size:11px;padding:5px 8px}
+ #orbFoot{bottom:8px;flex-direction:column;gap:4px}
+ #orbHint{font-size:11px;max-width:100%}
+ #orbButtons{width:min(100%,350px);gap:0;padding:3px}
+ #orbButtons button{width:auto;flex:1;height:28px;font-size:12px}
 }
 </style></head>
 <body><div id="app">
@@ -151,7 +192,7 @@ function loadPhoto(j){
   img.onerror=()=>{loading.delete(j);if(i===j)toast('照片暂不可用，已切换到星点重建。')};
   img.src='../assets/sky/'+pad(j+1)+'.jpg?v=2';
 }
-let i=Number.isInteger(requested)&&requested>=1&&requested<=9?requested-1:6,mode=0,place=0,m=eventTime,sel=null,az=290,alt=20,roll=0,fov=55,mag=1,ox=0,oy=0,W,H,ratio,guess,frame,hit=[],boxes=[],drag=null,task=0,flash,showImg=true,base={};
+let i=Number.isInteger(requested)&&requested>=1&&requested<=9?requested-1:(embedded?0:6),mode=0,place=0,m=eventTime,sel=null,az=290,alt=20,roll=0,fov=55,mag=1,ox=0,oy=0,W,H,ratio,guess,frame,hit=[],boxes=[],drag=null,task=0,flash,showImg=true,base={};
 let flags={nm:true,ln:true,co:true,gr:false,fr:true};
 let all=new Map(),bodies=[],local,cen,view,hitlabels=[],mainFont='"Segoe UI","Microsoft YaHei",sans-serif';
 function temp(b){return b<-.05?'#a7caff':b<.25?'#c3dfff':b<.55?'#e3eeff':b<.85?'#fff4d6':b<1.28?'#ffdaaa':'#ffb980'}
@@ -160,6 +201,7 @@ for(let [h,a,d,v,b,c,n,en,code] of D.stars){
  all.set(h,{h,a,d,v,c,n:name,en,code,color:temp(b),u:sphere(a,d)});
 }
 const special=[['月亮','Moon',-10],['木星','Jupiter',-2],['太阳','Sun',-26],['金星','Venus',-4],['水星','Mercury',0],['火星','Mars',1],['土星','Saturn',1]];
+if(embedded)special[1]=['待辨亮点','',-2];
 special.forEach(([n,en,v],j)=>{let b={h:-1-j,n,en,c:j<2?'Gem':'',v,color:['#fff0d9','#ffcc8e','#ffe497','#fff3d8','#eedccd','#ff9978','#ffdca8'][j]};bodies.push(b);all.set(b.h,b)});
 const lists=D.c.map(c=>new Map(c.items.map(p=>[p[0],p]))),inst=h=>all.get(h),curr=()=>D.c[i],members=()=>lists[i],nameOf=h=>inst(h).n,astro=(s)=>s.h<0?s.en:(s.code?s.code+' '+s.c:'HIP '+s.h),english=s=>s.en&&s.en!==s.n?s.en:astro(s);
 function setTime(){
@@ -171,12 +213,14 @@ function setTime(){
   let e=D.planets[place][j],t=e[n].map((x,p)=>x*(1-z)+z*e[n+1][p]);
   s.a=t[0];s.d=t[1];s.u=sphere(...t)
  });
+ if(embedded)return;
  $('clock').textContent=clockText(m)+'  UTC+8';$('minute').value=Math.round(m*60);$('location').value=place;
 }
 function look(){
  let [x,y,z]=curr().basis.map(r=>apply(local,r));[az,alt]=angles(z);
  let right=horizontal(az+90,0),down=horizontal(az,alt-90);
  roll=Math.atan2(dot(x,down),dot(x,right));fov=clamp(curr().angle[0]*1.65,36,110)
+ if(embedded){orbFit=true;fitOrb()}
 }
 function basis(){
  let a=horizontal(az+90,0),b=horizontal(az,alt-90),c=horizontal(az,alt);
@@ -187,6 +231,7 @@ function switchView(md,reset=true){
  $('filter').value='';sel=null;update();renderList();paint()
 }
 function choose(j){
+ if(embedded){focusOrb(j,true);return}
  i=j;if(!mode){ox=oy=0;mag=1}if(!mode)loadPhoto(i);
   try{const u=new URL(location.href);u.searchParams.set('id',j+1);u.searchParams.delete('hip');history.replaceState(null,'',u)}catch{}
  m=frameTime();setTime();
@@ -238,6 +283,7 @@ function renderList(){
 }
 function select(h,center=false){
  sel=h;
+ if(embedded){orbHint();paint();return}
  if(center&&mode===1){[az,alt]=angles(apply(local,inst(h).u));roll=0;fov=Math.min(fov,60)}
  if(center&&!mode&&mag>1){let pt=members().get(h);ox=(.5-pt[1]/3669)*frame.w;oy=(.5-pt[2]/2752)*frame.h}
  if(mode===2&&center&&apply(local,inst(h).u)[2]<0)toast('这颗星在模拟地平线下，切换漫游可查看');
@@ -287,6 +333,11 @@ function star(g,x,y,s,photo=false,over=false){
  let r=s.h===-1?Math.max(4,photo?frame.w*.00955:W/Math.tan(fov*rad/2)*.00227):s.h<0?3:clamp((photo?2.9:2.4)-.34*s.v,.42,3.6);
  if(!photo&&mode===2)r=s.h===-1?4.6:r*.73;
  if(!photo&&mode===1)r*=clamp(Math.sqrt(56/fov),.85,1.5);
+ if(embedded&&mode===1&&s.h>0){
+   if(orbMarks[i].has(s.h)){
+     r=Math.max(r,1.95)+.55;glow(g,x,y,r*7,s.color,.38);
+   }else if(s.v<3)r*=1.09;
+ }
  if(over){if(s.v<4.3||s.h<0)ring(g,x,y,r+4,'#c1edff9c',.8);else ring(g,x,y,r+2,'#a3c0e99a',.65)}
  else if(s.h===-1){
   let theta=pi/2;
@@ -411,7 +462,8 @@ const within=p=>p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H;
 function plotSphere(g){
  sticks=[];
  view=basis();cam=view.map(row=>apply(transpose(local),row));pxF=W/(2*Math.tan(fov*rad/2));domeR=Math.max(30,Math.min(W,H)/2-28);
- const dome=mode===2,fs=clamp(Math.min(W,H)*.023,11,15);
+ if(embedded&&mode===2)domeR=Math.max(35,Math.min(W/2-30,H/2-(W>595?45:57)));
+ const dome=mode===2,fs=clamp(Math.min(W,H)*.023,embedded&&W>600?12:11,15);
  let sh=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);
  sh.addColorStop(0,'#081526');sh.addColorStop(1,'#030914');g.fillStyle=sh;g.fillRect(0,0,W,H);
  if(dome){
@@ -426,10 +478,16 @@ function plotSphere(g){
    g.fillStyle=sky;g.fillRect(0,0,W,H)
   }
  }
+ if(embedded){
+   // Tonal shading only. The stars and lines use the same projected catalogue.
+   const wash=g.createRadialGradient(.58*W,.44*H,0,.58*W,.44*H,.76*W);
+   wash.addColorStop(0,'#24417542');wash.addColorStop(.49,'#17144222');wash.addColorStop(1,'#03091850');
+   g.fillStyle=wash;g.fillRect(0,0,W,H);
+ }
  if(flags.gr){
   g.setLineDash([2,5]);
-  for(let a=0;a<360;a+=30)curve(g,arc(60,q=>xy(horizontal(a,(dome?0:-90)+(dome?90:180)*q))),'#6d9fbe58');
-  for(let h=dome?15:-75;h<=75;h+=15)curve(g,arc(180,q=>xy(horizontal(q*360,h))),'#6d9fbe58');
+  for(let a=0;a<360;a+=30)curve(g,arc(60,q=>xy(horizontal(a,(dome?0:-90)+(dome?90:180)*q))),embedded?'#85b4ff2b':'#6d9fbe58');
+  for(let h=dome?15:-75;h<=75;h+=15)curve(g,arc(180,q=>xy(horizontal(q*360,h))),embedded?'#85b4ff2b':'#6d9fbe58');
   g.setLineDash([]);
  }
  curve(g,arc(180,q=>xy(horizontal(q*360,0))),'#7bbebac4');
@@ -447,10 +505,20 @@ function plotSphere(g){
    if(!dome&&dot(cam[2],a)<-.25&&dot(cam[2],b)<-.25)continue;
    let pts=arc(dome?6:2,q=>proj(unit(sum(scale(a,1-q),scale(b,q)))));
    if(within(pts[0])&&within(pts.at(-1)))sticks.push([pts[0],pts.at(-1)]);
-   curve(g,pts,k?'#76cde89a':'#4c7da46a',k?1.2:.85)
+   curve(g,pts,embedded?(k?'#a6d5ffe0':'#739bd978'):(k?'#76cde89a':'#4c7da46a'),k?1.2:.85)
   }
  }
- let limit=dome?4.85:clamp(6.8-fov/61,4.8,6.3);
+ if(embedded&&!dome){
+   // Highlight the principal pattern in the selected exposure using its HIP matches.
+   g.save();g.shadowColor='#9abfff';g.shadowBlur=8;
+   for(const path of curr().lines){
+     if(!path.every(h=>orbMarks[i].has(h)))continue;
+     const points=path.map(h=>proj(inst(h).u));
+     curve(g,points,'#d2e7ffbb',1.2)
+   }
+   g.restore()
+ }
+ let limit=embedded?(dome?5.15:6.35):dome?4.85:clamp(6.8-fov/61,4.8,6.3);
  for(let s of all.values()){
   if(s.v>limit&&sel!==s.h&&!members().has(s.h))continue;
   let u=apply(local,s.u);if(u[2]<0&&dome)continue;let p=xy(u);if(!within(p))continue;
@@ -473,6 +541,18 @@ function plotSphere(g){
    let q=corner(-1,-1);if(!within(q))q=proj(az);if(!within(q))continue;
    let x=clamp(q[0]+10,16,W-16),y=clamp(q[1]-10,13,H-13);
    for(let s=0;s<5&&tags.some(a=>Math.abs(a[0]-x)<27&&Math.abs(a[1]-y)<21);s++){y+=y<H-40?22:-22;if(s===2)x+=26}
+   if(embedded){
+     const lo=W<=595?52:55, hi=H-(W<=595?80:68);
+     y=clamp(y,lo,hi);
+     let placed=false;
+     for(const [dx,dy] of [[0,0],[0,-22],[0,22],[-29,0],[29,0],[-29,22],[29,22],[0,-44],[0,44]]){
+       const a=x+dx,b=y+dy;
+       if(a<15||b<lo||a>W-15||b>hi||a>W-60&&Math.abs(b-H/2)<70)continue;
+       if(tags.some(([u,v])=>Math.abs(u-a)<28&&Math.abs(v-b)<21))continue;
+       x=a;y=b;placed=true;break
+     }
+     if(!placed&&j!==i)continue;
+   }
    tags.push([x,y,j]);boxes.push([x-13,y-10,26,20])
   }
   for(let [x,y,j] of tags){
@@ -484,6 +564,11 @@ function plotSphere(g){
  hit.sort((a,b)=>priority(a)-priority(b));
  if(flags.nm)for(let z of hit){
   let s=inst(z[2]),k=curr().labels.includes(s.h);
+  if(embedded&&s.h>0&&sel!==s.h){
+    const limit=dome?(k?1.9:.8):k?(W<550?2.6:3.3):(W<550?.7:1.5);
+    if(orbMarks[i].has(s.h)&&!dome){label(g,z,s,fs,true);continue}
+    if(s.v>limit&&fov>27)continue
+  }
   if(sel!==s.h&&s.h>0&&(s.v>(dome?1.45:fov>83?2.3:fov>36?3.15:fov>18?4:5.6)&&!k||apply(local,s.u)[2]<0))continue;
   if(dome&&k&&s.v>2.4&&s.h!==sel)continue;
   label(g,z,s,fs,k||s.h===sel)
@@ -499,11 +584,16 @@ function plotSphere(g){
 function draw(){
  let r=$('scene').getBoundingClientRect();W=r.width;H=r.height;ratio=Math.min(2.5,devicePixelRatio||1);
  if(W<1||H<1)return;
+ if(embedded&&orbFit&&mode===1)fitOrb();
  let cw=Math.round(W*ratio),ch=Math.round(H*ratio);
  if($('scene').width!==cw||$('scene').height!==ch){$('scene').width=cw;$('scene').height=ch}
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#070f1a';ctx.fillRect(0,0,W,H);
  hit=[];boxes=[];hitlabels=[];if(mode!==2)boxes.push(W>610?[W-53,H-132,53,132]:[W-111,H-44,111,44]);
+ if(embedded){
+   boxes=[[0,0,W,41],[0,H-(W<=595?68:56),W,68],[W-54,H/2-62,54,124]];
+ }
  if(!mode)photoFrame(ctx,false);else plotSphere(ctx);
+ if(embedded)return;
  let c=curr();
  $('reading').textContent=!mode?'视场 '+round(c.angle[0])+'° × '+round(c.angle[1])+'°　'+round(mag)+'×　'+clockText(c.exif)+' UTC+8':(mode===2?'天顶居中 · 北上东左':'方位 '+round(az)+'°　高度 '+round(alt)+'°　视角 '+round(fov)+'°');
 }
@@ -527,6 +617,7 @@ function savePlate(index,overlay=false,allowImage=true){
  [W,H,i,mode,frame,hit,hitlabels,boxes,sel,showImg,mag,ox,oy,flags]=orig;return can
 }
 function zoom(k,x=W/2,y=H/2){
+ if(embedded)orbFit=false;
  if(!mode){
   let prev=mag;mag=clamp(mag*k,1,13);let f=mag/prev;
   ox=(ox-x+W/2)*f+x-W/2;oy=(oy-y+H/2)*f+y-H/2
@@ -568,7 +659,10 @@ canvas.onpointermove=e=>{
  let id=near(x,y),t=$('tip');t.hidden=id===null;
  canvas.style.cursor=id!==null?'pointer':mode===2?'default':drag?'grabbing':'grab';
  if(id!==null){
+  if(embedded)t.textContent=typeof id==='string'?'查看第 '+(Number(id.slice(1))+1)+' 张':orbStar(inst(id));
+  else {
   let s=inst(id);t.textContent=typeof id==='string'?'第 '+(Number(id.slice(1))+1)+' 张 · '+D.c[Number(id.slice(1))].title:s.n+'   '+english(s)+(s.h>0?'   '+num(s.v)+' 等':'');
+  }
   t.style.left=clamp(x+14,5,W-t.offsetWidth-6)+'px';t.style.top=(y<52?y+20:y-43)+'px'
  }
 };
@@ -579,6 +673,8 @@ canvas.onpointerup=e=>{
   if(typeof id==='string')choose(Number(id.slice(1)));
   else if(mode===2&&id===null){
    let d=Math.hypot(x-W/2,y-H/2)/domeR;
+   if(embedded&&d<=1){mode=1;orbFit=false;orbUpdate();az=(Math.atan2(W/2-x,H/2-y)/rad+360)%360;alt=90-d*90;roll=0;fov=65;paint()}
+   else
    if(d<=1){switchView(1);az=(Math.atan2(W/2-x,H/2-y)/rad+360)%360;alt=90-d*90;roll=0;fov=65;paint()}
   }else select(id)
  }
@@ -636,6 +732,66 @@ async function useImages(files){
 }
 $('file').onchange=e=>{let files=Array.from(e.target.files);e.target.value='';if(files.length)useImages(files)};
 $('space').ondragover=e=>e.preventDefault();$('space').ondrop=e=>{e.preventDefault();useImages(Array.from(e.dataTransfer.files))};
+// Compact sky-only view. It keeps the atlas model but mounts a separate, spoiler-free interface.
+let orbFit=true;
+const orbMarks=embedded?D.c.map((c,j)=>new Set(c.lines.slice(0,[0,1,5,7].includes(j)?2:1).flat())):[];
+const orbTitle=j=>j===6?'月亮与亮点':D.c[j].title;
+function fitOrb(){
+ const w=canvas.clientWidth||740,h=canvas.clientHeight||480;
+ const [a,b]=curr().angle;
+ const tangent=Math.max(Math.tan(rad*a/2)/.74,Math.tan(rad*b/2)*w/h/(w<=595?.54:.63));
+ fov=clamp(2*Math.atan(tangent)/rad,31,132)
+}
+function orbStar(s){
+ if(s.h===-2)return '待辨亮点';
+ if(s.h<0)return s.n;
+ return s.n+'  ·  '+num(s.v)+' 等'+(s.h>0?'  ·  HIP '+s.h:'')
+}
+function orbHint(){
+ $('orbHint').textContent=sel===null?(mode===2?'点选图号进入取景 · 上北左东':'拖动转向 · 点星辨认 · 双指或滚轮缩放'):orbStar(inst(sel));
+ $('orbHint').classList.toggle('chosen',sel!==null);
+}
+function orbUpdate(){
+ $('orbName').innerHTML='<b>'+pad(i+1)+'</b><span>'+orbTitle(i)+'</span>';
+ $('orbSwitchLabel').textContent=mode===2?'回到取景':'全天概览';
+ $('tools').hidden=mode===2;$('tip').hidden=true;
+ $('orbButtons').querySelectorAll('button').forEach((button,n)=>button.setAttribute('aria-pressed',n===i));
+ orbHint()
+}
+function notifyOrb(type){
+ if(window.parent!==window)window.parent.postMessage({type,id:i+1},location.protocol==='file:'?'*':location.origin)
+}
+function focusOrb(j,notify){
+ if(!Number.isInteger(j)||j<0||j>=D.c.length)return;
+ i=j;mode=1;m=frameTime();sel=null;setTime();look();orbUpdate();paint();
+ if(notify)notifyOrb('atlas-select')
+}
+function mountOrb(){
+ document.title='九幅取景 · 天球漫游';
+ document.body.replaceChildren($('space'));
+ $('space').insertAdjacentHTML('beforeend','<div id="orbTop"><div id="orbName" aria-live="polite"></div><button type="button" id="orbSwitch" class="orb"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="4" ry="8" transform="rotate(25 10 10)"/><path d="M2.75 6.6l14.5 6.8"/></svg><span id="orbSwitchLabel"></span></button></div><div id="orbFoot"><div id="orbButtons" role="group" aria-label="选择照片"></div><span id="orbHint" role="status"></span></div>');
+ D.c.forEach((_,j)=>{
+   const button=document.createElement('button');
+   button.type='button';button.textContent=pad(j+1);
+   button.title=button.ariaLabel='第 '+(j+1)+' 张 · '+orbTitle(j);
+   button.addEventListener('click',()=>focusOrb(j,true));$('orbButtons').append(button)
+ });
+ $('orbSwitch').onclick=()=>{
+    if(mode===2)focusOrb(i,false);
+    else {mode=2;sel=null;orbUpdate();paint()}
+ };
+ $('home').onclick=()=>focusOrb(i,false);
+ flags.gr=true;
+ focusOrb(i,false);
+ window.addEventListener('message',event=>{
+   if(event.source!==window.parent||event.data?.type!=='atlas-focus')return;
+   if(location.protocol!=='file:'&&event.origin!==location.origin)return;
+   focusOrb(Number(event.data.id)-1,false)
+ });
+ new ResizeObserver(paint).observe($('space'));notifyOrb('atlas-ready')
+}
+if(embedded)mountOrb();
+else {
 D.c.forEach((c,j)=>{
  let el=document.createElement('button');el.innerHTML=thumbnail(c)+'<b>'+pad(j+1)+'</b><span>'+c.file+'</span>';el.title=c.title;el.setAttribute('aria-label','第 '+(j+1)+' 张 '+c.title+' '+c.file);el.onclick=()=>choose(j);$('strip').append(el);
  let tr=document.createElement('tr');tr.innerHTML='<td>'+pad(j+1)+'</td><td>'+c.n+'</td><td>'+num(c.median)+' px</td><td>'+round(c.angle[0])+'°</td><td>'+before(c)+'</td><td class="warm">'+clockText(c.exif)+'</td>';$('tab').append(tr)
@@ -643,4 +799,5 @@ D.c.forEach((c,j)=>{
 $('license').textContent=D.lic;new ResizeObserver(paint).observe($('space'));switchView(0);const viewParam=params.get('mode');if(viewParam==='globe'||viewParam==='dome')switchView(viewParam==='globe'?1:2);
 const initialTarget=Number(params.get('hip'));if(params.has('hip')&&members().has(initialTarget))select(initialTarget);
 const strip=$('strip'), active=strip.children[i];strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+}
 </script></body></html>

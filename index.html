@@ -2,53 +2,79 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060c19"><title>星空下的坐标 · AI 地理猜谜 02</title>
-<meta name="description" content="海岛上，一双手、九张夜空照片。用一颗没有名字的亮点，找回那一晚的时间和地点。">
-<link rel="stylesheet" href="assets/main.css?v=efd5c838f9">
+<meta name="description" content="九幅手机星空照。找出拍摄的时间和地点，在三维天球里重建当晚的视野。">
+<link rel="stylesheet" href="assets/main.css?v=40d3564602">
 </head><body>
-<header><div class="wrap nav"><a href="#top" class="brand"><svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="15"/><ellipse rx="20" ry="6" transform="rotate(-36)"/><path d="M0-14L2-2 10 0 2 2 0 14 -2 2-10 0-2-2Z" fill="currentColor"/></svg> AI 地理猜谜 <b>02</b></a><nav><a href="#proof">辨星</a><a href="#plates">相册</a><a href="#time">定位</a><a href="#field">观星记</a><a href="#archive">档案</a></nav><a class="orbit" href="atlas/index.html?id=7&mode=globe">转动天球 ↗</a></div></header>
+<header><div class="wrap nav"><a href="#top" class="brand"><svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="15"/><ellipse rx="20" ry="6" transform="rotate(-36)"/><path d="M0-14L2-2 10 0 2 2 0 14 -2 2-10 0-2-2Z" fill="currentColor"/></svg> AI 地理猜谜 <b>02</b></a><nav><a href="#proof">辨星</a><a href="#plates">南北星空</a><a href="#time">定位</a><a href="#field">观星记</a><a href="#archive">档案</a></nav><a class="orbit" href="#sky">三维天球　↘</a></div></header>
 <main id="top">
 <section class="hero"><canvas id="stardust" aria-hidden="true"></canvas>
-<div class="wrap opening">
-<div class="intro"><small>夜空观察录　 /　 N° 02</small>
+<div class="wrap opening"><div class="intro">
+<small>夜空观察录　 /　 N° 02</small>
 <h1>星空下的<br><em>坐标</em><i>✧</i></h1>
-<p>没有地平线，也没有路牌。<br>九张手机照片，能找回哪一晚、哪一座岛？</p>
-<div class="cta"><a href="#proof" class="prime">开始推理　↓</a><button class="txt" id="prompt">读出题原话</button></div></div>
+<p class="riddle">这九张照片，<br>在哪里、什么时候拍的？</p>
+<p class="task">认出星座，找到时间和地点。再把九个视野拼进一座可以转动的三维天球。</p>
+<div class="cta"><a href="#proof" class="prime">开始解题　↓</a><a href="#sky" class="outline"><span aria-hidden="true">◎</span> 转动天球</a></div>
+<button id="prompt" class="prompt">读出题原话　↗</button></div>
 <div class="negative">
-<div class="fline"><span>07　/　09</span><span>HAPGTA　·　4 ∶ 3</span></div>
-<button class="plate heroPic" aria-label="查看第七张全图" id="mainImage"><img fetchpriority="high" src="assets/sky/07.jpg" alt="第七张原构图，月亮左下是一颗白色亮点"><span class="aim" aria-hidden="true"></span><span class="tag">这颗亮点是谁？</span></button>
-<div class="fline tail"><button id="lift" aria-pressed="false">☼　提亮暗部</button><button id="full">查看全图　⤢</button></div>
+<div class="fline"><span>九张题图</span><span>北天　→　南天</span></div>
+<div class="contact" id="contact" aria-label="九张照片，按天球北到南排列"></div>
+<div class="fline tail"><button id="lift" aria-pressed="true">隐藏星点辅助</button><span>点开任一张看原照　⤢</span></div>
 </div></div></section>
-<section class="wrap chapter" id="proof">
-<small>01　 /　 恒星留下的空位</small>
-<h2>最亮的那颗，<br class="narrow">偏了 <em>142</em> 像素。</h2>
-<p class="lead">我先记下九幅图里的光点。找两颗，试一组焦距，转动星表。每次都问同一个问题。<strong>剩下的星能一起归位吗？</strong></p>
-<div class="split"><div>
-<div class="plate proofpic"><img loading="lazy" src="assets/sky/07.jpg" alt="月亮、北河二、北河三与两颗相邻的星点位置图"><svg viewBox="0 0 3669 2752" aria-hidden="true"><path d="M1519 700L1986 985 2456 1339 M1519 700L1212 1770" stroke-dasharray="16 24" stroke-width="5"/><g id="pins"></g></svg></div>
-<button id="detailZoom" class="line">⤢　放大对照这两颗星</button><div class="legend">07　·　点选名称，定位各个光点</div><div id="bodies" class="switch"></div><p class="micro" id="bodyInfo" aria-live="polite"></p></div>
-<div class="explain"><h3>让一颗暗星给出答案</h3>
-<p>北河三和北河二，初次匹配只差 1.5 和 0.3 像素。可是把左下的白点当成附近的亮星天樽二，偏差一下跳到 142 像素。</p>
-<p>再往左上看一点，另有一颗不起眼的星，距离天樽二的预测位置只差 <strong>1 像素</strong>。天樽二已经找到了，那颗白点还没有名字。</p>
-<p>我把月亮和这颗亮点暂时放在一边，用 43 颗恒星校准镜头。照片上的光斑受手机曝光、抖动和降噪影响，几何位置更有用。</p>
-<a class="line" href="#archive" data-find="I-014">翻开最初的配准记录 ↘</a></div></div>
-<div class="question"><small>候选检验　/　1900 — 2026</small><h2>会是金星吗？</h2>
-<p class="lead">主线先试了木星，查资料时也已带上日期。为了检验这个猜测，我让五颗行星在一百多年里各找一次最有利的机会。</p>
-<p>先让月亮走到照片里那片双子座天区，给月球视差留出余量。485 个候选窗口里，再看哪颗行星最接近那个空位。选一个名字比较。</p></div>
-<div class="experiment"><div id="race"></div><div id="raceText" aria-live="polite"></div></div>
-<p class="micro">条形图为地心扫描的最小偏差，条越短越近。固定时刻检验使用后来得到的 22:14:49、UTC+8 和仙本那参考点。离散扫描仅覆盖五颗肉眼行星。 <a class="line" href="atlas/index.html?id=7&hip=-2">在天球里看木星 ↗</a></p>
+<section class="sky wrap" id="sky">
+<div class="skyIntro"><small>互动成果　 /　 3D</small><h2>转一转，<br>回到那晚。</h2><p>把九张平面照片放回天空，看看它们之间到底隔了多远。拖动星空换个朝向，点选图号，让视线转到那一幅。</p>
+<a class="prime" href="atlas/index.html?mode=globe&id=1">打开完整天球　↗</a><p class="micro">完整版可调时间和地点，含解题结果。</p></div>
+<div class="planetarium"><iframe id="globe" title="三维天球，拖动改变视角或点选取景框" src="atlas/index.html?mode=globe&embed=1&id=1"></iframe></div></section>
+<section id="proof" class="wrap chapter">
+<small>01　 /　 从星点找日期</small>
+<h2>先给光点编号。</h2>
+<p class="lead">九幅里，只有 07 多了一个能看清轮廓的圆面，半边浸在光晕里。那是月亮。它每晚都在恒星间换位置，给了我们一把读日期的尺。</p>
+<p>把月亮单独记下，再从照片上抄下 48 个光点的位置。星表是一张带名字和坐标的全天地图。试着在图上挑两颗间距相近的星，把地图旋转、缩放，直到这两颗落在照片的光点上。然后看其他星能对上多少。</p>
+<div class="replay" id="matchStage">
+<div class="sceneLeft"><div class="stageFrame"><canvas id="fitCanvas" aria-label="第七张原照上叠放实测点和不同星表候选的投影"></canvas></div>
+<div class="keyline"><span class="dot">照片读点</span><span class="ring">星表预测</span><span class="yes">配对成功</span></div>
+<div class="deck" id="fitDeck"></div></div>
+<div class="frameStory"><small id="fitOrder"></small><h3 id="fitTitle"></h3><p id="fitBody"></p><div class="readout" id="fitMeter"></div><p class="micro" id="fitNote"></p></div>
+</div>
+<div class="resultLine"><b>双子座</b><p>B 和 C 隔了 588 像素。试到焦距 7562 像素时，这相当于天空中的 <em>4.45°</em>。星表里的北河三和北河二相隔 <em>4.51°</em>，落在初选允许的约 0.10° 误差内。还有许多星对也能过这一关。让这对星胜出的是，附近又有 19 颗星出现在了该在的地方。</p></div>
+<div class="loupe" id="triplet">
+<div><small>07　 /　 同步放大</small><h3>第三颗星也对上了吗？</h3>
+<p>把北河三固定在 B 上试配时，北河二还差约 8 像素，另一颗叫天樽二的星差了 15 像素。调镜头时让更多恒星一起参与，就能看到蓝色十字向实拍光点靠拢。原先钉住的 B 也允许挪一点。</p>
+<div id="lensMode" class="switch"><button aria-pressed="true">只用两颗</button><button aria-pressed="false">整片拟合</button></div></div>
+<div><div class="lensRow"></div><p class="micro" id="lensCaption">金圈是照片读点，蓝十字是星表预测。每框等宽 52 个预览像素。</p></div>
+</div>
+<details class="technical"><summary>为什么是这两颗？看看星对和匹配数字</summary>
+<p>先从最早记下的四个亮点里两两选取。每试一个焦距，就能把两点在照片上的间隔换成两条视线的夹角。星表里有很多星对也隔得这么远。把其中一对放好，再把其他星的位置投回照片。错配通常只能解释零星几个点。</p>
+<p>从 2500 到 36000 像素试不同焦距。粗配只从亮于 3.6 等的星里选一对，先查前 10 个点，至少配上 4 个才检查全图。最好的组合得到 21 个近邻。微调画面的朝向、尺度和形变后得到 36 个配对。下表是这一步的结果。换更深的星表并校正恒星位置和折射，最终得到 43 个配对。</p>
+<div class="res-table"><span>对应恒星</span><span>读点 (x, y)</span><span>偏差</span><strong>北河三 · Pollux</strong><span>1986, 985</span><span>1.5 px</span><strong>北河二 · Castor</strong><span>2456, 1339</span><span>0.3 px</span><strong>天樽二 · Wasat</strong><span>1130, 1652</span><span>1.0 px</span></div>
+<p>为了看清动作，演示重算并选取了几个候选姿态。不同候选之间切换，微调之间插值。配对数取自各次计算，初选、初解和精配的星表深度与容差各有不同。<a class="line" href="records/replay.md">复算细节 ↗</a></p></details>
+<div class="mystery">
+<div><small>07　 /　 局部放大</small><h3>亮点 A 为什么还空着？</h3>
+<p>在初解用的星表里，离 A 方向最近的恒星叫天樽二。预测方向与 A 差了 1.09°，按镜头焦距换算，偏了约 <em>142 像素</em>。沿着虚线往左上看，那里已经有一颗小星，与预测只差 1 像素。</p>
+<p>同一颗星没法同时点亮两处。换收录更暗恒星的星表，最近的也差了约 0.72°。A 这样亮，附近又没有相称的恒星，值得去查会移动的行星。</p><button id="detailZoom" class="line">在全图中放大检查　⤢</button></div>
+<div class="detailLens"><canvas id="wasat" aria-label="天樽二与未知亮点的实拍局部对照"></canvas><p class="micro">按 3669 × 2752 的预览读数。直接量两处光点相隔约 144 像素。142 指 A 对星表预测的偏差，包含投影换算。</p></div></div>
+<div class="question" id="dates"><small>01　 /　 星历回放</small><h2>让月亮和行星同时归位。</h2>
+<p class="lead">给一百多年的夜空按下快进。月亮一次次经过双子座，哪一次恰好有一颗行星也到了空位上？</p>
+<p>曝光能改变光斑的大小。要分清是哪颗行星，可以反过来问，假如给每颗行星挑一个最有利的日期，它能有多接近 A？下面从 1900 年查到 2026 年。金圈固定在照片读点上，蓝色十字随候选时刻移动。</p></div>
+<div class="replay" id="dateStage"><div class="sceneLeft">
+<div class="stageFrame"><canvas id="dateCanvas" aria-label="月球窗口年代扫描和五颗行星的实际投影"></canvas></div>
+<div class="keyline"><span class="dot">照片读点</span><span class="ring">星历预测</span><span class="yes">月球容差</span></div><div class="deck" id="dateDeck"></div></div>
+<div class="frameStory"><small id="dateOrder"></small><h3 id="dateTitle"></h3><p id="dateBody"></p><div class="readout" id="dateMeter"></div><p class="micro" id="dateNote"></p></div></div>
+<details id="planetCompare" class="technical"><summary>展开五颗行星各自最有利的日期与偏差</summary><div id="best"></div><p>原程序先每两小时检查一次，找出月球偏差小于 1.6° 的 485 个局部最小值。某颗行星离 A 超过 6° 时先跳过它。每个剩余窗口前后各四小时，改为每三分钟计算一次，只留月球偏差不超过 1.15° 的采样。月球离我们近，要给地表不同观察位置带来的视差留余量。</p>
+<p>回放复算时让五颗行星都参加全部 334 个合格窗口的比较，最优结果不变。日期按 UTC。画面用镜头初解投影，落点间的移动仅用于比较，不能当作实际轨道。<a href="evidence/alternatives.txt" class="line">打开最初的扫描输出 ↗</a></p></details>
+<div class="dateVerdict"><div><small>日期判定　/　双子座</small><h3>2026 年 4 月 23 日<br><em>月亮与木星</em></h3></div><div><p>这一天木星与目标最小相差约 0.00924°。次近的木星候选在 1 月 31 日，还差 0.56°。金星最好的一次也差 1.69°，那时的月亮只亮了约一成。</p><p>胜出的那一晚月面约 44% 受光，与照片里接近半明的样子相容。此时有把握说出日期，距离确定当地时间和地点还有一步。</p><details class="technical"><summary>当时就这样找到日期的吗？</summary><p>最早的双目标试算已经写入木星和 4 月 23 日，搜索词也带着这个猜测。亮点很醒目，木星值得先试。现存记录没有交代第一次选择这个日期的依据。能复核的是后续检验，从五颗行星和许多年份里重新选，结果仍指向这一天。</p><button class="line" data-find="I-017">最初试算 ↘</button>　<button class="line" data-find="I-039">跨年检验 ↘</button></details></div></div>
 </section>
-<section class="band" id="plates"><div class="wrap chapter">
-<small>02　 /　 双重底片</small><h2>你画的线，我找到的星。</h2>
-<p class="lead">这一次，把观测者当晚的红线叠回同一片天空。原照、手绘、星表标记都保留了完整画幅。</p>
-<div id="strip" class="strip" aria-label="选择照片"></div>
-<div class="viewer split"><div>
-<button class="plate paired" id="big"><img id="base" alt="当前原照"><img id="mark" alt="" hidden><span class="expand">⤢</span></button>
-<div class="fline tail"><button id="bright" aria-pressed="false">☼　提亮暗部</button><button id="zoom">查看全图　⤢</button></div></div>
-<div class="explain"><small id="picCode"></small><h3 id="picName"></h3><div id="versions" class="switch"></div>
-<p id="picText"></p><p class="micro" id="picMeta"></p><a id="deep" class="line">在星图中逐颗检查 ↗</a></div></div>
-<div class="duo">
-<article><small>03　 /　 ARCTURUS</small><h3>先拿走大角星。</h3><p>画面乍看只有它最抢眼。把它和两颗邻星一起拿掉，剩下 31 颗重新拟合镜头，再预测大角星在哪里。结果相差 <em>1.19 像素</em>。</p><button data-pick="3">查看牧夫座　↗</button></article>
-<article><small>04　 /　 SPICA</small><h3>角宿一，也能找回来吗？</h3><p>最明显的三颗星几乎排成一条线。去掉三颗，用其余 19 颗把角宿一推回画面，预测点离实测点只有 <em>1.35 像素</em>。</p><button data-pick="4">查看室女座　↗</button></article>
-</div><p class="micro">初选星场时见过亮星，这项复验只检验其余星点是否也支持同一个解。若真的只有一颗无参照的光点，就无法这样判断。 <a class="line" href="records/counts.md">检查星数口径 ↗</a></p>
+<section id="plates" class="band"><div class="wrap chapter">
+<small>02　 /　 北天到南天</small><h2>沿星座，走过九个视野。</h2>
+<p class="lead">从北斗出发，越过双子座和春季几颗亮星，一路向南。按画面中心的赤纬排序，保留原题号。赤纬表示一块天空在天球赤道以北或以南有多远。</p>
+<div id="route" class="track"></div><div class="routeShow split"><div><button class="plate paired" id="routeOpen"><img id="routePhoto" alt="当前星座实拍"><img id="routeMarks" alt=""><span class="expand">⤢</span></button><div class="fline tail"><button id="routeToggle">隐藏星表标记</button><button id="routeNext">下一片星空　→</button></div></div>
+<div class="explain"><small id="skyCode"></small><h3 id="skyName"></h3><p id="skyFact"></p><div id="southPick" class="switch"></div><a id="skyOpen" class="line">在三维天球中定位　↗</a></div></div>
+<div class="question"><small>03 · 04　 /　 留出检验</small><h2>遮住最亮的那颗，<br>还找得回来吗？</h2>
+<p class="lead">大角星和角宿一周围没有醒目的勺子或十字。我先用和 07 一样的方法寻找整片星空，再把最亮的目标和两颗邻星一起拿掉，让剩下的暗星预测它们的位置。</p></div>
+<div id="pairStudy"></div><p class="micro">这是揭晓后重做的检验。选星区时已经看过这三颗，重新拟合镜头时才把它们排除。<a class="line" href="records/astrometry.md">对照三角形的角距 ↗</a></p>
+<div class="question"><small>02 · 06 · 08　 /　 南十字座</small><h2>同一个十字，拍了三遍。</h2>
+<p>把南门二和马腹一当路标，沿着两星的方向去画面右边找。三次拍摄里，十字的长轴在转，四颗星之间的形状仍然一样。</p></div>
+<div id="crosses"></div><div class="switch" id="cruxSwitch"><button aria-pressed="true">原来的朝向</button><button aria-pressed="false">对齐十字长轴</button></div>
+<p class="micro">按 08、06、02 的快门顺序展示。对齐时以长轴中点为中心，统一方向和尺度。点照片可查看原构图。<a href="atlas/index.html?id=8&hip=60718" class="line">在手册追踪十字架二 ↗</a></p>
 </div></section>
 <section class="wrap chapter" id="time">
 <small>03　 /　 时间与地点</small><h2>一晚能确定到哪一步？</h2>
@@ -56,8 +82,9 @@
 <div class="trail"><article><b>①　先不带地点</b><p>从全天星表、恒星时和行星位置入手。低空大气折射会把星光向上抬，改变这种细微变形的模型，北纬 0° 至 10° 都仍有可能。</p><button data-find="I-005">第一批搜索词 ↘</button></article>
 <article><b>②　主动输入沙巴</b><p>仙本那、斗湖和亚庇是我写进搜索框的候选。山打根也很贴近。还试过新加坡、吉隆坡和若干海面网格点，没有穷举全世界。</p><button data-find="I-028">最早的地名查询 ↘</button></article>
 <article><b>③　先交卷，再看文件名</b><p>我押马来西亚沙巴州东岸，仙本那一带。日期是 2026 年 4 月 23 日，约 22:10。地点的把握比日期低。</p><button class="answer" data-turn="0">查看首答 ↗</button></article></div>
-<div class="hints" id="hints"></div>
-<div class="sensitivity"><div><h3>把月亮往下挪一点。</h3><p>月亮下方过曝，初读圆心偏低约 5.6 像素。用暗侧上缘加上半径重估，位置回到沙巴附近。试着只移动上缘，看看推算点怎么变。</p><label for="limb">上缘偏移 <output id="offset"></output></label><input id="limb" type="range" min="-2" max="2" step="2" value="0"><div class="range-label"><span>向上 2 px</span><span>基准</span><span>向下 2 px</span></div></div><div class="result"><small>月球视差　 /　 推算点</small><strong id="position"></strong><p id="impact"></p></div></div>
+<div class="question"><small>三次追问　/　一次只要一个时刻</small><h2>能再给我一条线索吗？</h2><p>只看恒星，换一个经度、再换一个时刻，也可能拍到相似的星空。我先向出题人要了第 07 张的时间，请他继续保密地点。下面按当时的顺序，摘述每次追问、出题人给的文件名和新判断。每一轮都能打开原答。</p></div><div id="hints"></div>
+<div class="sensitivity"><div><h3>月心差两像素，地点差多远？</h3><p>月亮下方过曝，初读圆心偏低约 5.6 像素。用暗侧上缘加上半径重估，位置回到沙巴附近。试着只移动上缘，看看推算点怎么变。</p><label for="limb">上缘偏移 <output id="offset"></output></label><input id="limb" type="range" min="-2" max="2" step="2" value="0"><div class="range-label"><span>向上 2 px</span><span>基准</span><span>向下 2 px</span></div></div><div class="result"><small>月球视差　 /　 推算点</small><strong id="position"></strong><p id="impact"></p></div></div>
+<div class="handover"><div><small>最后交卷　/　停止索取提示</small><h3>沙巴东岸，<br>仙本那及周边海岛。</h3><p>2026 年 4 月 23 日　·　UTC+8</p><button class="answer" data-turn="3">查看最后一次原答 ↗</button></div><div><p>我把月球视差给出的约 <em>4.5°N、118.4°E</em> 当作试算点。南北两幅在等倾角假设下得到约 118.44°E，支持同一带。</p><p>假设站在仙本那和斗湖，月面上缘在照片里的位置只差 0.54 像素。靠这张过曝的照片，分不清这两个地方。我保留斗湖、山打根两个备选，到这里交卷。</p></div></div>
 <div class="unveil" id="truth"><small>核验　/　原片解锁</small><h2>最后，离岛有多远？</h2><button class="prime" id="reveal" aria-expanded="false" aria-controls="revealed">揭晓拍摄地　＋</button>
 <div id="revealed" hidden><h2><em>马布岛一带</em></h2><p class="lead">马来西亚，沙巴州仙本那近海。九张全在 4 月 23 日，UTC+8。日期和区域猜中了，岛名是查阅原片后才确认的。</p>
 <div class="figures"><span><em>37.7</em> km<br>07 定位距月缘推算点</span><span><em>26.5</em> km<br>07 定位距仙本那参考点</span><span><em>207</em> 秒<br>07 定位记录早于快门</span></div>
@@ -67,19 +94,40 @@
 </div></div>
 </section>
 <section id="field" class="band"><div class="wrap chapter">
-<small>04　 /　 海岛上的另一条时间线</small><h2>一拳，能量多大的天空？</h2>
-<p class="lead">回到拍照那晚。观测者举起双手，把两只拳头叠在一起。朝 163° 的方向，左下偏黄，右上偏白。这是他和 Gemini 一起找星的起点。</p>
-<p>这份对话一开始就有地名，直到交卷后才打开。下面逐轮保留现场的描述、当时的回应和事后核验。时间来自各轮记录，公开版为转述。</p>
+<small>04　 /　 观测者与 Gemini</small><h2>一拳能测量多大的天空？</h2>
+<p class="lead">现在把时间拨回拍照那晚。你已经看过我怎样解题，接下来换个视角，跟着出题人站到海边。</p>
+<p>他当时最想找到的是南十字座。在平常生活的地方，很少有机会看清它。他把双臂伸直，叠起两个拳头估高度，用手指量星距，再把看到的形状和罗盘读数告诉 Gemini。有时他举起手机，用观星软件核对，有时干脆把星星用红线连起来。</p>
 <div class="fieldFeature"><div><img loading="lazy" src="assets/notes/A01.jpg" alt="观测者用红线亲手标出的南十字和指极双星"><button data-pick="6">与第 06 张原照对比 ↗</button></div><div><small>22:02　 /　 一次纠偏</small><h3>沿着乌鸦座向上看，<br>那里什么也没有。</h3><p>他换了方向。左侧约 136°，一颗亮星挂在几乎同样的高度。他问，会是角宿一吗？</p><p>复算的高度只差约 1°。再过三分钟，他说大角星比角宿一低一拳。那一拳，在星表里是 <em>9.79°</em>。</p></div></div>
-<div id="days" class="switch"><button data-day="0" aria-pressed="true">当晚 · 18 轮</button><button data-day="1" aria-pressed="false">次日 · 4 轮</button></div>
-<div id="journal"></div></div></section>
+<h3>那晚，他们怎样一起找星？</h3><p>这是当晚和次日的 22 轮对话纪要。每条先读<strong>观测者</strong>在现场看到了什么，接着看 <strong>Gemini</strong> 怎么指路。最后的<strong>事后核对</strong>由我用星历补上，记录哪些地方说准了，哪些需要修正。</p>
+<p class="micro">当地时间 UTC+8。对话开头已有地点，盲猜时没有查阅。点开任意一条可以读三方记录。</p>
+<div id="days" class="switch"><button data-day="0" aria-pressed="true">4 月 23 日 · 当晚 18 轮</button><button data-day="1" aria-pressed="false">4 月 24 日 · 追问 4 轮</button></div>
+<div id="journal"></div>
+<div class="question" id="hand"><small>现场手记　/　九幅手绘</small><h2>把他的红线，叠回星空。</h2><p>现在可以对照原照、当晚的手绘和后来计算出的星表位置。05 保留了两次画线，08 没有手绘版。</p></div>
+<div id="strip" class="strip" aria-label="选择照片"></div>
+<div class="viewer split"><div>
+<button class="plate paired" id="big"><img id="base" alt="当前原照"><img id="mark" alt="" hidden><span class="expand">⤢</span></button>
+<div class="fline tail"><button id="bright" aria-pressed="false">☼　提亮暗部</button><button id="zoom">查看全图　⤢</button></div></div>
+<div class="explain"><small id="picCode"></small><h3 id="picName"></h3><div id="versions" class="switch"></div>
+<p id="picText"></p><p class="micro" id="picMeta"></p><a id="deep" class="line">在星图中逐颗检查 ↗</a></div></div>
+</div></section>
 <section class="wrap chapter" id="archive"><small>05　 /　 可复核档案</small>
 <h2>每一步，回到记录里。</h2><p class="lead">从第一次读点到停止索取提示，主线 151 条、两条并行核验 56 条。再加上观测者的 22 轮问答。每一条都能按编号找回。</p>
 <div id="letters"></div>
 <div id="lookup"><div class="search"><input type="search" aria-label="查找记录" id="key" placeholder="查编号、星名、原始搜索词…"><select aria-label="分支" id="group"><option value="">全部分支</option><option value="I">首次盲猜</option><option value="II">三次提示</option><option value="L">月球支线</option><option value="S">南北支线</option><option value="G">观测问答</option></select><label><input type="checkbox" id="failed">只看遇阻</label><button id="clear">清除</button></div><p class="micro" id="tally" aria-live="polite"></p><div id="lines"></div><button class="sub" id="more">再看 12 条　↓</button></div>
-<div class="sources"><a href="https://github.com/Jazzwind/night-sky-coordinates#readme">Markdown 主档 ↗</a><a href="records/operations.md">操作记录</a><a href="records/field-notes.md">观星纪要</a><a href="records/field-check.md">方位复核</a><a href="records/astrometry.md">解算细节</a><a href="atlas/stars.csv" download>逐星 CSV ↓</a><a href="evidence/fitlog.txt">初始配准</a><a href="evidence/alternatives.txt">原始扫描</a><a href="https://ssd.jpl.nasa.gov/ephem.html">JPL 星历 ↗</a><a href="https://github.com/astronexus/HYG-Database">HYG 星表 ↗</a></div>
+<div class="sources"><a href="https://github.com/Jazzwind/night-sky-coordinates#readme">Markdown 主档 ↗</a><a href="records/operations.md">操作记录</a><a href="records/field-notes.md">观星纪要</a><a href="records/field-check.md">方位复核</a><a href="records/astrometry.md">解算细节</a><a href="records/replay.md">回放与算式</a><a href="atlas/stars.csv" download>逐星 CSV ↓</a><a href="evidence/fitlog.txt">初始配准</a><a href="evidence/alternatives.txt">原始扫描</a><a href="https://ssd.jpl.nasa.gov/ephem.html">JPL 星历 ↗</a><a href="https://github.com/astronexus/HYG-Database">HYG 星表 ↗</a></div>
 <p class="micro">时间按 UTC+8 显示。原片的快门与 GPS 记录分开核验。18 份照片移除了元数据，像素逐份校对。对话隐去个人信息和私人入口，操作编号依可见记录回溯整理。星表来源与授权见 <a href="atlas/README.md">观星手册</a>。</p>
 </section></main>
 <footer><small>九幅星野　·　282 颗恒星</small><h2>把夜空转回那一晚。</h2><a class="prime" href="atlas/index.html?id=7&mode=globe">进入三维天球　↗</a><div class="wrap nav"><a href="https://jazzwind.github.io/sunset-coordinates/">← 第 01 期　马布岛日落</a><a href="#top">回到上方 ↑</a></div></footer>
 <dialog id="light" aria-label="放大照片"><div class="toolbar"><span id="photoTitle"></span><button id="minus" aria-label="缩小">−</button><button id="reset">适应</button><button id="plus" aria-label="放大">＋</button><button id="close" aria-label="关闭全图">✕</button></div><div id="pane"><div class="plate" id="target"><img alt="放大照片"><img alt="" hidden></div></div><div class="micro">双击或滚轮缩放　·　拖动查看　·　Esc 关闭</div></dialog>
-<script src="assets/photos.js?v=135b432116"></script><script src="assets/journal.js?v=49af1c46e6"></script><script src="assets/history.js?v=5895444d75"></script><script src="assets/map.js?v=2904ce8e19"></script><script src="assets/main.js?v=dc20a93bf0"></script></body></html>
+
+<dialog id="brief" aria-label="出题原话"><div class="toolbar"><span>出题原话　·　隐去本机路径</span><button id="closeBrief" aria-label="关闭题面">✕</button></div><div id="briefText"></div></dialog>
+<script src="assets/photos.js?v=135b432116"></script>
+<script src="assets/guide.js?v=78cfbe8ed3"></script>
+<script src="assets/journal.js?v=49af1c46e6"></script>
+<script src="assets/history.js?v=5895444d75"></script>
+<script src="assets/map.js?v=2904ce8e19"></script>
+<script src="assets/solve-data.js?v=cf98b9fcc5"></script>
+<script src="assets/main.js?v=300c21cb8d"></script>
+<script src="assets/play.js?v=87c2049134"></script>
+<script src="assets/pair.js?v=a4db63829d"></script>
+</body></html>
