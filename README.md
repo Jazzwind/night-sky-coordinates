@@ -1,6 +1,6 @@
 # 星空下的坐标
 
-**AI 地理猜谜　02**　｜　[进入互动长页](https://jazzwind.github.io/night-sky-coordinates/)　·　[转动天球](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&mode=globe)　·　[查看全部题图](records/verification.md)　·　[离线使用](#带走这片星空)
+**AI 地理猜谜　02**　｜　[进入互动长页](https://jazzwind.github.io/night-sky-coordinates/)　·　[观看第四版影片](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[转动天球](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&mode=globe)　·　[查看全部题图](records/verification.md)　·　[离线使用](#带走这片星空)
 
 **九幅照片拍于何时、何地？把它们放回同一个三维天球，会看到多大一片天空？**
 
@@ -151,10 +151,22 @@
 
 **次日**　又问星等、星群、不用 App 怎么认单颗亮星、不同人的手能不能共用一把角度尺。最后这个问题正好接回开头。用南门二和马腹一的约 4.39°，就可以实测自己两指在一臂之外占了多少天空。
 
+## 观看影片
+
+[在网页中播放第四版](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[下载影片](https://jazzwind.github.io/night-sky-coordinates/assets/film/night-sky-v4.mp4)　·　[下载 SRT 字幕](assets/film/night-sky-v4.srt)
+
+从第七张照片里的一颗亮点开始，跟着星图配对、寻找拍摄时间和地点，再从天球的中心看那一晚的天空。全片约 11 分钟，含普通话旁白与中文字幕。点击播放器旁边的章节名，可以从该章开始观看。
+
+| 起点 | 章节 |
+| --- | --- |
+| 00:00 | 九张照片的答案 |
+| 07:20 | 海边的那一夜 |
+| 10:08 | 从记录到影片 |
+
 ## 带走这片星空
 
 [下载公开档案](https://github.com/Jazzwind/night-sky-coordinates/archive/refs/heads/main.zip)后完整解压，双击根目录的 `index.html`。九张照片可以切换现场手绘、计算图层和无标记画面。[手册](atlas/README.md)还能拖动天球、改变地点与时刻、点星查看、导出图层。直接从磁盘打开时，浏览器可能限制导出带照片的合成图，此时请用手册内的“导入副本”。
 
-本地另存拍摄属性、精确定位和原始对话。公开文件只保留星空、手绘、当地时刻、必要的技术参数与经整理的本题文字。18 份 JPEG 逐一移除元数据及尾部，核对解码像素一致。未收录账号身份、私人分享入口、无关照片或界面截图。本期没有制作视频。
+本地另存拍摄属性、精确定位和原始对话。公开文件只保留星空、手绘、当地时刻、必要的技术参数与经整理的本题文字。18 份 JPEG 逐一移除元数据及尾部，核对解码像素一致。未收录账号身份、私人分享入口、无关照片或界面截图。影片沿用这些公开材料，未收录原片定位。
 
 [如何复算](method/README.md) · [图证](evidence/README.md) · [星表及许可](atlas/README.md) · [公开版本记录](https://github.com/Jazzwind/night-sky-coordinates/commits/main/) · [第一期](https://jazzwind.github.io/sunset-coordinates/)

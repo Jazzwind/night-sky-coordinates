@@ -4,8 +4,9 @@
 <meta name="theme-color" content="#060c19"><title>星空下的坐标 · AI 地理猜谜 02</title>
 <meta name="description" content="九幅手机星空照。找出拍摄的时间和地点，在三维天球里重建当晚的视野。">
 <link rel="stylesheet" href="assets/main.css?v=c879cb08eb">
+<link rel="stylesheet" href="assets/film/player.css?v=4">
 </head><body>
-<header><div class="wrap nav"><a href="#top" class="brand"><svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="15"/><ellipse rx="20" ry="6" transform="rotate(-36)"/><path d="M0-14L2-2 10 0 2 2 0 14 -2 2-10 0-2-2Z" fill="currentColor"/></svg> AI 地理猜谜 <b>02</b></a><nav><a href="#proof">辨星</a><a href="#plates">南北星空</a><a href="#time">定位</a><a href="#field">观星记</a><a href="#archive">档案</a></nav><a class="orbit" href="#sky">三维天球　↘</a></div></header>
+<header><div class="wrap nav"><a href="#top" class="brand"><svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="15"/><ellipse rx="20" ry="6" transform="rotate(-36)"/><path d="M0-14L2-2 10 0 2 2 0 14 -2 2-10 0-2-2Z" fill="currentColor"/></svg> AI 地理猜谜 <b>02</b></a><nav><a href="#film">影片</a><a href="#proof">辨星</a><a href="#plates">南北星空</a><a href="#time">定位</a><a href="#field">观星记</a><a href="#archive">档案</a></nav><a class="orbit" href="#sky">三维天球　↘</a></div></header>
 <main id="top">
 <section class="hero"><canvas id="stardust" aria-hidden="true"></canvas>
 <div class="wrap opening"><div class="intro">
@@ -13,13 +14,32 @@
 <h1>星空下的<br><em>坐标</em><i>✧</i></h1>
 <p class="riddle">这九张照片，<br>在哪里、什么时候拍的？</p>
 <p class="task">认出星座，找到时间和地点。再把九个视野拼进一座可以转动的三维天球。</p>
-<div class="cta"><a href="#proof" class="prime">开始解题　↓</a><a href="#sky" class="outline"><span aria-hidden="true">◎</span> 转动天球</a></div>
-<button id="prompt" class="prompt">读出题原话　↗</button></div>
+<div class="cta"><a class="prime" id="watch" href="#film"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z" fill="currentColor"/></svg>观看影片</a><a href="#proof" class="outline">开始解题 ↓</a></div>
+<div class="filmMore"><a href="#sky">转动天球　↘</a><button id="prompt" class="prompt">读出题原话　↗</button></div></div>
 <div class="negative">
 <div class="fline"><span>九张题图</span><span>北天　→　南天</span></div>
 <div class="contact" id="contact" aria-label="九张照片，按天球北到南排列"></div>
 <div class="fline tail"><button id="lift" aria-pressed="true">隐藏星点辅助</button><span>点开任一张看原照　⤢</span></div>
 </div></div></section>
+<section id="film" class="filmBand" aria-labelledby="filmHeading">
+<div class="wrap filmGrid">
+<div class="filmCopy">
+<small>影片　 /　 约 11 分钟</small>
+<h2 id="filmHeading">从一张照片，<br>找回一片星空。</h2>
+<p>哪一个光点没能对上星图？跟着它，看九张照片怎样拼回那一夜。</p>
+<div class="filmChapters" role="group" aria-label="从章节开始播放">
+<button type="button" data-start="0"><time datetime="PT0S">00:00</time><span>九张照片的答案</span></button>
+<button type="button" data-start="440.067"><time datetime="PT7M20S">07:20</time><span>海边的那一夜</span></button>
+<button type="button" data-start="608.05"><time datetime="PT10M8S">10:08</time><span>从记录到影片</span></button>
+</div>
+</div>
+<div class="filmMedia">
+<video controls playsinline preload="none" poster="assets/film/cover-v4.webp" width="1920" height="1080" id="filmPlayer" aria-label="星空下的坐标，第四版，普通话旁白，画面含中文字幕" src="assets/film/night-sky-v4.mp4">请<a href="assets/film/night-sky-v4.mp4">打开影片</a>观看。</video>
+<div class="filmFoot"><span>第四版　·　1080p　·　中文字幕</span><div><a href="assets/film/night-sky-v4.mp4" download="星空下的坐标-第四版.mp4">下载影片 ↓</a><a href="assets/film/night-sky-v4.srt" download="星空下的坐标-第四版.srt">字幕 ↓</a></div></div>
+<p id="filmNotice" role="status" hidden>暂时无法播放。可以<a href="assets/film/night-sky-v4.mp4">单独打开影片</a>。</p>
+</div>
+</div>
+</section>
 <section class="sky wrap" id="sky">
 <div class="skyIntro"><small>互动成果　 /　 3D</small><h2>转一转，<br>回到那晚。</h2><p>把九张平面照片放回天空，看看它们之间到底隔了多远。拖动星空换个朝向，点选图号，让视线转到那一幅。</p>
 <a class="prime" href="atlas/index.html?mode=globe&id=1">打开完整天球　↗</a><p class="micro">完整版可调时间和地点，含解题结果。</p></div>
@@ -133,4 +153,5 @@
 <script src="assets/main.js?v=300c21cb8d"></script>
 <script src="assets/play.js?v=e995cdf683"></script>
 <script src="assets/pair.js?v=3f35131050"></script>
+<script src="assets/film/player.js?v=4"></script>
 </body></html>
