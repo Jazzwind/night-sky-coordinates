@@ -1,6 +1,6 @@
 # 星空下的坐标
 
-**AI 地理猜谜　02**　｜　[进入互动长页](https://jazzwind.github.io/night-sky-coordinates/)　·　[观看第四版影片](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[转动天球](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&mode=globe)　·　[查看全部题图](records/verification.md)　·　[离线使用](#带走这片星空)
+**AI 地理猜谜　02**　｜　[进入互动长页](https://jazzwind.github.io/night-sky-coordinates/)　·　[观看第七版影片](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[转动天球](https://jazzwind.github.io/night-sky-coordinates/atlas/?id=7&mode=globe)　·　[查看全部题图](records/verification.md)　·　[离线使用](#带走这片星空)
 
 **九幅照片拍于何时、何地？把它们放回同一个三维天球，会看到多大一片天空？**
 
@@ -153,15 +153,17 @@
 
 ## 观看影片
 
-[在网页中播放第四版](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[下载影片](https://jazzwind.github.io/night-sky-coordinates/assets/film/night-sky-v4.mp4)　·　[下载 SRT 字幕](assets/film/night-sky-v4.srt)
+[在网页中播放第七版](https://jazzwind.github.io/night-sky-coordinates/#film)　·　[下载影片](https://jazzwind.github.io/night-sky-coordinates/assets/film/night-sky-v7.mp4)　·　[下载 SRT 字幕](assets/film/night-sky-v7.srt)
 
-从第七张照片里的一颗亮点开始，跟着星图配对、寻找拍摄时间和地点，再从天球的中心看那一晚的天空。全片约 11 分钟，含普通话旁白与中文字幕。点击播放器旁边的章节名，可以从该章开始观看。
+九张手机照片，能告诉我们拍摄的日期和地点吗？跟着 AI 一起对星图，再回到海边，看看观测者怎样和 Gemini 寻找南十字座。伸直手臂，试试用拳头估算角度，再跟着航海者辨认夏威夷所在的纬度。全片 13 分 12 秒，含普通话旁白和 274 条中文字幕。点击章节名即可跳转。
 
 | 起点 | 章节 |
 | --- | --- |
 | 00:00 | 九张照片的答案 |
-| 07:20 | 海边的那一夜 |
-| 10:08 | 从记录到影片 |
+| 07:04 | 海边的那一夜 |
+| 11:57 | 从记录到影片 |
+
+月球视差演示取自 NASA Scientific Visualization Studio 的 [Moon Essentials: Parallax](https://science.nasa.gov/svs/moon-essentials-parallax/)，作者为 Ernie Wright。左侧是第二张动图，右侧把同一组图按背景恒星平移对齐并放大。动画显示的是 2023 年 3 月 7 日的两地视角。
 
 ## 带走这片星空
 
